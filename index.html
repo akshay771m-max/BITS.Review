@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITS DES Review & Strategic Analysis</title>
+
+    <!-- Premium Google Fonts & External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Style Sheet -->
+    <style>
+        html {
+            font-size: 16px !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+            font-size: 16px !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        .syne-font {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Custom Kinetic Cursor Dots (hidden on mobile devices) */
+        #custom-cursor {
+            width: 8px;
+            height: 8px;
+            background-color: #ccff00;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate3d(-50%, -50%, 0);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            will-change: transform;
+        }
+
+        #custom-cursor-ring {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(204, 255, 0, 0.4);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate3d(-50%, -50%, 0);
+            transition: transform 0.08s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
+            will-change: transform;
+        }
+
+        /* Glassmorphic UI Containers & Subtle Neon Highlights */
+        .glass-card {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .neon-border-green {
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.1);
+            border: 1px solid rgba(204, 255, 0, 0.3);
+        }
+
+        /* Buttery Accordion Panel Transitions */
+        .accordion-panel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out;
+        }
+
+        .accordion-panel.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        /* Radar Chart Boundary Constraint */
+        .chart-box-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            height: 380px;
+        }
+
+        /* Nav Scrollbar tracker */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ccff00, #00f0ff);
+            z-index: 100;
+            width: 0%;
+        }
+
+        /* Navigation Drawer overrides */
+        #mobile-menu-overlay {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        #mobile-menu-drawer {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Immersive Preloader Styles */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background-color: #050505;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.7, 0, 0.3, 1), visibility 0.8s;
+        }
+
+        .loader-text-clip {
+            background: linear-gradient(90deg, #ffffff, #ccff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Funny Vertical Marquee Animation */
+        @keyframes scroll-up {
+            0% {
+                transform: translateY(100%);
+            }
+
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+
+        @keyframes scroll-down {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .animate-scroll-up {
+            animation: scroll-up 4s linear infinite;
+        }
+
+        .animate-scroll-down {
+            animation: scroll-down 4s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-[#ccff00] selection:text-black">
+
+    <!-- Premium Typographic Preloader -->
+    <div id="preloader">
+        <div class="flex flex-col items-center justify-center p-4 text-center">
+            <!-- Static Preloader Image -->
+            <div
+                class="mb-6 overflow-hidden rounded-2xl border border-white/10 max-w-[280px] sm:max-w-xs md:max-w-sm shadow-[0_0_40px_rgba(204,255,0,0.15)] transition-transform duration-500 hover:scale-105">
+                <img src="media__1779963204985.png" alt="Inna di ithu" class="w-full h-auto object-cover">
+            </div>
+            <div class="text-6xl md:text-8xl font-black syne-font tracking-tighter loader-text-clip"
+                id="preloader-percentage">0%</div>
+            <div class="w-48 h-[2px] bg-white/10 mt-6 relative overflow-hidden">
+                <div id="preloader-progress-bar" class="absolute top-0 left-0 h-full bg-[#ccff00] w-0"></div>
+            </div>
+            <div class="mt-4 text-[10px] uppercase font-mono tracking-widest text-white/40 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-[#ccff00] rounded-full animate-pulse"></span>
+                Initializing Review Protocol
+            </div>
+        </div>
+    </div>
+
+    <!-- Active hardware-accelerated pointer dots -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+    <div id="custom-cursor-ring" class="hidden md:block"></div>
+
+    <!-- Live navigation progress tracker -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-white/5 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <!-- Enforced Font Size Increase & clean removal of sub-by-tags -->
+                <span
+                    class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase syne-font hover:text-[#ccff00] transition-colors">
+                    BITS DES <span class="text-[#ccff00]">REVIEW</span>
+                </span>
+            </a>
+
+            <!-- Streamlined desktop navigation with sleek separating bullets -->
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-medium tracking-wide text-white/70">
+                <a href="#critical-frameworks"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">The
+                    Blueprint</a>
+                <span class="text-white/20">•</span>
+                <a href="#practice-school-dive"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">Practice
+                    School Detail</a>
+                <span class="text-white/20">•</span>
+                <a href="#interactive-comparisons"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">Pros
+                    & Cons</a>
+                <span class="text-white/20">•</span>
+                <a href="#curriculum-roadmap"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">4-Yr
+                    Roadmap</a>
+                <span class="text-white/20">•</span>
+                <a href="#expense-calc"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">Expense
+                    Calculator</a>
+                <span class="text-white/20">•</span>
+                <a href="#curated-qa"
+                    class="hover:text-[#ccff00] transition-colors focus-visible:ring-2 focus-visible:ring-[#ccff00]">Q&A
+                    Guides</a>
+            </div>
+
+            <!-- Header Action Hooks (with Source Database toggle) -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleResourcesModal()"
+                    class="bg-white/5 border border-white/10 text-white hover:border-[#ccff00] hover:text-[#ccff00] text-xs uppercase font-mono tracking-widest px-4 py-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    Verified Sources 📋
+                </button>
+                <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu"
+                    class="lg:hidden flex flex-col justify-between w-6 h-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="w-full h-0.5 bg-white rounded transition-transform duration-300 origin-left"></span>
+                    <span class="w-full h-0.5 bg-white rounded transition-opacity duration-300"></span>
+                    <span class="w-full h-0.5 bg-white rounded transition-transform duration-300 origin-left"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md z-40 opacity-0 pointer-events-none">
+        <div id="mobile-menu-drawer"
+            class="absolute right-0 top-0 h-full w-[280px] bg-[#111] border-l border-white/10 p-8 flex flex-col justify-between translate-x-full">
+            <div class="space-y-8 mt-12">
+                <div class="flex flex-col space-y-6 text-lg font-medium tracking-wide">
+                    <a href="#critical-frameworks" class="mobile-nav-link text-white/80 hover:text-[#ccff00]">The
+                        Blueprint</a>
+                    <a href="#interactive-comparisons" class="mobile-nav-link text-white/80 hover:text-[#ccff00]">Pros &
+                        Cons</a>
+                    <a href="#interactive-comparisons"
+                        class="mobile-nav-link text-white/80 hover:text-[#ccff00]">College Matrix</a>
+                    <a href="#curriculum-roadmap" class="mobile-nav-link text-white/80 hover:text-[#ccff00]">4-Yr
+                        Roadmap</a>
+                    <a href="#expense-calc" class="mobile-nav-link text-white/80 hover:text-[#ccff00]">Expense
+                        Calculator</a>
+                    <a href="#curated-qa" class="mobile-nav-link text-white/80 hover:text-[#ccff00]">Q&A Guides</a>
+                </div>
+            </div>
+            <div>
+                <button onclick="toggleResourcesModal(); toggleMobileMenu();"
+                    class="w-full text-center text-xs uppercase font-mono tracking-widest py-3 mb-3 bg-white/5 border border-white/20 rounded-full text-white hover:border-[#ccff00] hover:text-[#ccff00]">
+                    Verified Sources 📋
+                </button>
+                <a href="https://www.youtube.com/watch?v=BEAHVBMsbUU" target="_blank" rel="noopener noreferrer"
+                    class="block text-center text-xs uppercase font-mono tracking-widest py-3 border border-[#ccff00]/30 rounded-full text-[#ccff00] hover:bg-[#ccff00]/10 transition-all">
+                    Watch Campus Tour ↗
+                </a>
+                <p class="text-[10px] text-white/30 text-center mt-4 font-mono">BITS DES Review Portal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editorial Hero Space (Revamped Awwwards-Tier Layout) -->
+    <header id="hero"
+        class="relative min-h-[100vh] flex flex-col justify-center px-6 md:px-12 pt-32 pb-24 overflow-hidden">
+        <!-- Interactive Tech Grid Pattern -->
+        <div
+            class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none">
+        </div>
+        <div
+            class="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#ccff00]/5 blur-[120px] rounded-full pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-10 w-[400px] h-[400px] bg-[#00f0ff]/5 blur-[100px] rounded-full pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10 flex flex-col gap-16 lg:gap-24">
+
+            <!-- Top Section: Massive Typography & Actions -->
+            <div class="flex flex-col items-start space-y-8 max-w-5xl">
+                <!-- Tamil Kinetic Quote Badge -->
+                <div
+                    class="inline-flex items-center space-x-3 px-5 py-2.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-[#ccff00] animate-pulse"></span>
+                    <span class="text-xs sm:text-sm text-white/80 font-medium tracking-wide">
+                        இதை விட வேற என்ன வேணும்? <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] to-[#00f0ff] font-bold">"ithuku
+                            mela ethavathu iruka - kadal laye onnum illa pa" 🌊</span>
+                    </span>
+                </div>
+
+                <div class="space-y-4">
+                    <h1
+                        class="text-6xl sm:text-7xl lg:text-[110px] font-black leading-[0.9] tracking-tighter text-white uppercase syne-font">
+                        BITSDES <br>
+                        <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] via-white to-white">UNFILTERED</span>
+                    </h1>
+                    <p class="text-base sm:text-lg lg:text-xl text-white/60 font-light leading-relaxed max-w-2xl mt-4">
+                        The design landscape is facing an automation crunch. If you are applying to BITS Design School,
+                        let's look past the marketing to dissect the actual curriculum, the portfolio reality, and the
+                        placements.
+                    </p>
+                    <p class="text-xs font-mono text-white/40 italic mt-2">— Akshay, Lead Product Designer</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="https://www.youtube.com/watch?v=BEAHVBMsbUU" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center space-x-3 bg-white text-black px-8 py-4 rounded-full font-bold text-sm tracking-wide uppercase hover:bg-[#ccff00] transition-all transform hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-white shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        <span>🎬 Watch Campus Tour</span>
+                        <span class="font-mono">↗</span>
+                    </a>
+                    <button onclick="toggleFloatingHub()"
+                        class="inline-flex items-center space-x-3 bg-white/5 border border-white/10 text-white hover:border-[#ccff00]/50 hover:bg-white/10 px-8 py-4 rounded-full font-bold text-sm tracking-wide uppercase transition-all transform hover:-translate-y-1">
+                        <span>⚡ Quick Navigation Links</span>
+                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded text-white/70"
+                            id="shortcut-indicator">OPEN</span>
+                    </button>
+                </div>
+
+                <!-- Interactive Collapsible Links Hub panel -->
+                <div id="floating-link-hub"
+                    class="w-full max-w-4xl p-6 rounded-2xl glass-card border border-white/10 hidden transform origin-top transition-all mt-4">
+                    <p class="text-xs uppercase font-mono tracking-widest text-[#00f0ff] mb-4">Direct Handbook Shortcuts
+                        & Critical Sections</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <a href="#critical-frameworks"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">1. Placement Engine
+                                Analysis</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                        <a href="#interactive-comparisons"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">2. Deep Pros & Cons
+                                Matrix</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                        <a href="#interactive-comparisons"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">3. Complete College
+                                Matrix</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                        <a href="#curriculum-roadmap"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">4. 4-Year B.Des
+                                Curriculum</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                        <a href="#expense-calc"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">5. Live Expense
+                                Calculator</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                        <a href="#curated-qa"
+                            class="p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-[#ccff00]/30 hover:bg-white/[0.04] transition-all text-xs flex justify-between items-center group">
+                            <span class="font-medium text-white/80 group-hover:text-white">6. Parents & Students
+                                FAQ</span>
+                            <span class="text-[#ccff00]">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Twin Analysis Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch w-full">
+
+                <!-- Card 1: Placement Realpolitik -->
+                <div
+                    class="w-full p-8 md:p-10 rounded-3xl glass-card border border-white/10 flex flex-col justify-between space-y-8 relative overflow-hidden group hover:border-[#ccff00]/30 transition-colors">
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-[#ccff00]/5 blur-3xl rounded-full"></div>
+
+                    <div
+                        class="flex justify-between items-center text-[10px] font-mono text-white/40 tracking-widest uppercase">
+                        <span>[CRITIQUE]</span>
+                        <span>[BATCH_01]</span>
+                    </div>
+
+                    <div class="space-y-4 relative z-10">
+                        <span class="text-[10px] uppercase font-mono tracking-widest text-[#ccff00] block">// EVALUATION
+                            ENGINE</span>
+                        <h2
+                            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-none tracking-tight uppercase syne-font">
+                            THE PLACEMENT <br>
+                            <span class="text-[#ccff00]">REALITY</span> ENGINE
+                        </h2>
+                        <p class="text-sm text-white/60 leading-relaxed font-light mt-4 max-w-md">
+                            Curriculums can look flawless on paper, but standard portfolios will face severe screening
+                            friction unless backed by institutional leverage, centralized cells, and Practice School
+                            conversions during Year 3 & 4.
+                        </p>
+                    </div>
+
+                    <div
+                        class="pt-6 border-t border-white/5 flex justify-between items-center text-xs font-mono tracking-wider">
+                        <span class="text-white/40 uppercase">Placement in 2 Years</span>
+                        <span class="text-[#ccff00] font-bold">STRUCTURED REALISM</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Speculative Optimism & Placeholder -->
+                <div
+                    class="w-full p-8 md:p-10 rounded-3xl glass-card border border-[#00f0ff]/20 flex flex-col justify-between space-y-6 relative overflow-hidden group hover:border-[#00f0ff]/40 transition-colors">
+                    <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-[#00f0ff]/10 blur-3xl rounded-full"></div>
+
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] uppercase font-mono tracking-widest text-[#00f0ff]">// THE
+                                OPTIMIST'S CORNER</span>
+                            <span class="text-sm animate-bounce">🤔💡</span>
+                        </div>
+
+                        <h3
+                            class="text-2xl sm:text-3xl lg:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#00f0ff] uppercase tracking-tight leading-none syne-font">
+                            Oruvela Irukumo? <br>
+                            <span class="text-[#00f0ff] text-lg font-bold">(ஒருவேளை இருக்குமோ?)</span>
+                        </h3>
+
+                        <!-- Funny Meme Image -->
+                        <div
+                            class="overflow-hidden rounded-xl border border-[#00f0ff]/30 relative flex items-center justify-center bg-black/50 shadow-inner">
+                            <img src="media__1779963455276.jpg" alt="Oruvela Irukumo meme"
+                                class="w-full h-auto object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+                        </div>
+
+                        <!-- Highlights Bullet List -->
+                        <div class="space-y-3 pt-2 text-sm">
+                            <div class="flex items-start space-x-3">
+                                <span class="text-[#00f0ff] font-bold mt-0.5">✔</span>
+                                <p class="text-white/70 leading-snug"><strong class="text-white">India HCI
+                                        Honors:</strong> BITSDES student duo bagged the Best Project Award, proving
+                                    project-based pedagogy produces high-caliber work.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="text-[#00f0ff] font-bold mt-0.5">✔</span>
+                                <p class="text-white/70 leading-snug"><strong class="text-white">Elite Global
+                                        Alignments:</strong> Engagements with global powerhouses like Stanford d.school,
+                                    ASU, and RMIT Melbourne.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Community Google Docs Hook Button -->
+                    <div class="pt-6 border-t border-white/5 relative z-10">
+                        <a href="https://docs.google.com/document/u/0/d/1tNSyNioPIKABecbnMztzUlp7tzLd2P8D6oBFsZlghrk/mobilebasic?pli=1&urp=gmail_link"
+                            target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-center space-x-2 w-full text-xs uppercase font-mono tracking-wider py-4 bg-[#00f0ff]/10 hover:bg-[#00f0ff]/20 text-[#00f0ff] border border-[#00f0ff]/30 rounded-xl transition-all font-bold">
+                            <span>📖 View Community Google Doc</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Verified Database Resource Citation Drawer Modal (HTML Structure) -->
+    <div id="resources-modal"
+        class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div
+            class="w-full max-w-3xl max-h-[85vh] overflow-y-auto bg-[#111] border border-white/10 p-6 md:p-8 rounded-3xl relative">
+
+            <!-- Close Trigger -->
+            <button onclick="toggleResourcesModal()"
+                class="absolute top-4 right-4 text-white/60 hover:text-white text-xl font-bold p-2 focus:outline-none">
+                ✕
+            </button>
+
+            <!-- Modal Header -->
+            <div class="border-b border-white/5 pb-4 mb-6">
+                <span class="text-xs uppercase font-mono tracking-widest text-[#ccff00]">// DIRECT CITATIONS & VERIFIED
+                    METRICS</span>
+                <h3 class="text-2xl font-black text-white syne-font uppercase mt-1">Research Sources Database</h3>
+                <p class="text-xs text-white/40 font-mono mt-1">Compiled and cross-referenced on May 28, 2026.</p>
+            </div>
+
+            <!-- Numbered Resources Listing -->
+            <ol class="space-y-4 text-xs text-white/80 list-decimal pl-5 divide-y divide-white/5">
+                <li class="pt-3">
+                    <strong class="text-white">Programme Handbook 2026-27.pdf</strong> — Core curriculum framework,
+                    pathways, course models, assessment metrics.
+                </li>
+                <li class="pt-3">
+                    Top UX/UI Design Trends for 2026: What's Shaping the Future of Digital Experiences?, <a
+                        href="https://amoni.io/blogs/shopify-trends/top-ux-ui-design-trends-2026" target="_blank"
+                        class="text-[#00f0ff] hover:underline">amoni.io Link</a>
+                </li>
+                <li class="pt-3">
+                    4-Year Bachelor of Design Programme at BITS Design School, <a
+                        href="https://www.bitsdesign.edu.in/programme/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Leadership - BITS Design School, <a href="https://www.bitsdesign.edu.in/leadership/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    The future-focused design school, <a
+                        href="https://www.bitsdesign.edu.in/news/the-future-focused-design-school" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Nandita Abraham - CEO and Interim Dean, BITS Design School, <a
+                        href="https://www.bitsdesign.edu.in/leadership/nandita-abraham/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Moms in Fashion: Nandita Abraham - Behind the scenes, <a
+                        href="https://stage3dotco.wordpress.com/2017/05/03/moms-in-fashion-nandita-abraham/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">stage3dotco.wordpress Link</a>
+                </li>
+                <li class="pt-3">
+                    Nandita Abraham: The Power of Representation | TED Talk, <a
+                        href="https://www.ted.com/talks/nandita_abraham_the_power_of_representation_how_education_cinema_can_create_a_better_world"
+                        target="_blank" class="text-[#00f0ff] hover:underline">ted.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Claudio Moderini su Social Academy, <a
+                        href="https://www.socialacademy.com/users/121-claudio-moderini" target="_blank"
+                        class="text-[#00f0ff] hover:underline">socialacademy.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Claudio Moderini - Design Director Innovation By Design (iXd) - BITS Design School, <a
+                        href="https://www.bitsdesign.edu.in/committee/claudio-moderini/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Ciao Claudio - Domus Academy Tribute, <a
+                        href="https://www.domusacademy.com/news/in-memory-of-claudio-moderini/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">domusacademy.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Faculty - BITS Design School, <a href="https://www.bitsdesign.edu.in/faculty/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Mandar Kale - Design Generalist, <a href="https://www.bitsdesign.edu.in/faculty/mandar-kale/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Mandar Kale - Creative Gaga Portfolio, <a href="https://www.creativegaga.com/author/mandar-kale"
+                        target="_blank" class="text-[#00f0ff] hover:underline">creativegaga.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Bits Design School Mumbai: Admission 2026, Fees, Courses, Cutoff, Ranking, Placement, <a
+                        href="https://collegedunia.com/college/64751-bits-design-school-mumbai" target="_blank"
+                        class="text-[#00f0ff] hover:underline">collegedunia.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Design School collaborates with The Design School at Arizona State University, <a
+                        href="https://www.bitsdesign.edu.in/news/bits-design-school-collaborates-with-the-design-school-at-arizona-state-university"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    About - BITS Design School, <a href="https://www.bitsdesign.edu.in/about-bitsdes/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    RMIT, Melbourne meets BITS Design School, Mumbai, <a
+                        href="https://www.bitsdesign.edu.in/news/rmit-melbourne-meets-bits-design-school-mumbai"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Stanford d.school × BITSDES: Forbidden Design by Ise Lyfe, <a
+                        href="https://www.bitsdesign.edu.in/news/stanford-dschool-bitsdes-forbidden-design-by-ise-lyfe"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Class Profile - 4-Year Bachelor of Design, <a href="https://www.bitsdesign.edu.in/class-profile/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Your Portfolio - BITS Design School Admissions, <a
+                        href="https://www.bitsdesign.edu.in/admissions/portfolio-interview/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Current BITSDES Students! Please help : r/uceedtakers - Reddit Thread, <a
+                        href="https://www.reddit.com/r/uceedtakers/comments/1qs8cki/current_bitsdes_students_please_help/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    News & Updates Archive - BITS Design School, <a href="https://www.bitsdesign.edu.in/news/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    BITSDES student duo win Best Project at India HCI Conference, <a
+                        href="https://www.bitsdesign.edu.in/news/bitsdes-student-duo-win-best-project-at-india-hci-conference"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bitsdesign.edu.in Link</a>
+                </li>
+                <li class="pt-3">
+                    What do Bitsians think about BITSDES, Mumbai : r/BITSPilani - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSPilani/comments/1bh2is2/what_do_bitsians_think_about_bitsdes_mumbai/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Design School Integrates BITS Pilani Practice School Program into Undergraduate Curriculum -
+                    Shiksha.com, <a
+                        href="https://www.shiksha.com/news/design-bits-design-school-integrates-bits-pilani-practice-school-program-into-undergraduate-curriculum-blogId-220444"
+                        target="_blank" class="text-[#00f0ff] hover:underline">shiksha.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Practice School Systems - BITS Pilani Official portal, <a
+                        href="https://www.bits-pilani.ac.in/practice-school/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bits-pilani.ac.in Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Pilani 2026 — BITSAT Cutoff, B.Tech Fees, Placements - FindUrCollege, <a
+                        href="https://findurcollege.com/bits-pilani" target="_blank"
+                        class="text-[#00f0ff] hover:underline">findurcollege Link</a>
+                </li>
+                <li class="pt-3">
+                    Graphic Design Market Size, Share and Analysis | Trends – 2032, <a
+                        href="https://www.skyquestt.com/report/graphic-design-market" target="_blank"
+                        class="text-[#00f0ff] hover:underline">skyquestt.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Design School Placement Salary 2026 | Avg Package - KollegeApply Database, <a
+                        href="https://www.kollegeapply.com/college/bits-design-school-mumbai-placement" target="_blank"
+                        class="text-[#00f0ff] hover:underline">kollegeapply Link</a>
+                </li>
+                <li class="pt-3">
+                    List of BITS Pilani alumni - Wikipedia, <a
+                        href="https://en.wikipedia.org/wiki/List_of_BITS_Pilani_alumni" target="_blank"
+                        class="text-[#00f0ff] hover:underline">wikipedia.org Link</a>
+                </li>
+                <li class="pt-3">
+                    Placement Brochure 2024-2025 - BITS Pilani Central Cell, <a
+                        href="https://www.bits-pilani.ac.in/wp-content/uploads/BITS_Pilani_Placement_Brochure_2024-25.pdf"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bits-pilani.ac.in PDF</a>
+                </li>
+                <li class="pt-3">
+                    what do bitsians think about bitsdes : r/BITSPilani - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSPilani/comments/1tcs7nb/what_do_bitsians_think_about_bitsdes/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    bits design school review for product design : r/uceedtakers - Reddit Thread, <a
+                        href="https://www.reddit.com/r/uceedtakers/comments/1rjeh1k/bits_design_school_review_for_product_design/?tl=sv"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Design School Placement - Average Package & Highest Salary - Shiksha, <a
+                        href="https://www.shiksha.com/college/bits-design-school-powai-mumbai-216053/placement"
+                        target="_blank" class="text-[#00f0ff] hover:underline">shiksha.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Mumbai Campus - BITS Pilani, <a href="https://www.bits-pilani.ac.in/mumbai-campus/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">bits-pilani.ac.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Bits design school or srishti? - Reddit Discussion, <a
+                        href="https://www.reddit.com/r/Design/comments/1sw3wvx/bits_design_school_or_srishti/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Design colleges if not bits : r/BITSDES - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSDES/comments/1t3f7vl/design_colleges_if_not_bits/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITS Pilani Institutional History - Wikipedia, <a href="https://en.wikipedia.org/wiki/BITS_Pilani"
+                        target="_blank" class="text-[#00f0ff] hover:underline">wikipedia.org Link</a>
+                </li>
+                <li class="pt-3">
+                    Finance Minister Inaugurates BITS Campus in Mumbai, <a
+                        href="https://www.bits-pilani.ac.in/finance-minister-inaugurates-bits-campus-in-mumbai-a-beacon-of-innovation-and-sustainability/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">bits-pilani.ac.in Link</a>
+                </li>
+                <li class="pt-3">
+                    Bits or cept : r/uceedtakers - Reddit Thread, <a
+                        href="https://www.reddit.com/r/uceedtakers/comments/1icnn2h/bits_or_cept/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    BITSDES Mumbai: Courses, Fees, Admissions 2026, Campus Facilities - KollegeApply, <a
+                        href="https://www.kollegeapply.com/college/bits-design-school-mumbai" target="_blank"
+                        class="text-[#00f0ff] hover:underline">kollegeapply Link</a>
+                </li>
+                <li class="pt-3">
+                    Kalyan property market: Eight factors accelerating real estate demand, <a
+                        href="https://housing.com/news/kalyan-property-market-eight-factors-accelerating-real-estate-demand/"
+                        target="_blank" class="text-[#00f0ff] hover:underline">housing.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Bits Design college : r/BITSDES - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSDES/comments/1n45eys/bits_design_college/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    grieving over BITSDES : r/BITSDES - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSDES/comments/1t4622g/grieving_over_bitsdes/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Interview : r/BITSDES - Reddit Thread, <a
+                        href="https://www.reddit.com/r/BITSDES/comments/1t3crhe/interview/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    bits help : r/uceedtakers - Reddit Thread, <a
+                        href="https://www.reddit.com/r/uceedtakers/comments/1k1xxbm/bits_help/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">reddit.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Graphic Design Trends : What's Hot [2026] - Simplilearn, <a
+                        href="https://www.simplilearn.com/graphic-design-trends-article" target="_blank"
+                        class="text-[#00f0ff] hover:underline">simplilearn.com Link</a>
+                </li>
+                <li class="pt-3">
+                    Is B.Design Graphics the Right Course for You? - LPU Blog, <a
+                        href="https://www.lpu.in/blog/is-b-design-graphics-the-right-course-for-you/" target="_blank"
+                        class="text-[#00f0ff] hover:underline">lpu.in Link</a>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Section 1: The Placement Reality Engine -->
+    <section id="critical-frameworks" class="px-6 md:px-12 py-24 max-w-7xl mx-auto scroll-mt-20">
+        <div class="mb-16">
+            <span
+                class="text-xs uppercase font-mono tracking-widest text-[#ccff00] bg-[#ccff00]/10 px-3 py-1 rounded">DE-RISKING
+                CAREERS</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                The Placement Reality Engine
+            </h2>
+            <p class="text-white/60 mt-4 max-w-3xl leading-relaxed">
+                Evaluating a brand-new institute requires a strategic, analytical eye. By analyzing the <strong>BITS
+                    Pilani central structure</strong> and <strong>Programme Handbook 2026-27</strong>, we breakdown how
+                career placements will behave under corporate realpolitik.
+            </p>
+        </div>
+
+        <!-- 3-Pillar Realistic Placement Architecture -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Pillar 1 -->
+            <div
+                class="p-8 rounded-2xl glass-card border border-white/5 hover:border-[#ccff00]/20 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-[#ccff00]/5 blur-2xl rounded-full"></div>
+                <div class="space-y-4">
+                    <span class="text-3xl font-bold font-mono text-[#ccff00]">01</span>
+                    <h3 class="text-xl font-bold text-white tracking-tight">The BITS Corporate Magnet</h3>
+                    <p class="text-sm text-white/60 leading-relaxed">
+                        BITS Pilani maintains placement relations with 400+ world-class technology, consulting, and
+                        finance giants. While the design school is new, the central BITS Placement Unit operates with
+                        massive institutional leverage. Top-tier recruiters will absorb design grads to lead product
+                        UI/UX, systems engineering, and strategic design roles.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                    <span class="text-xs font-mono uppercase tracking-wider text-white/40">Leverage Factor</span>
+                    <span class="text-xs font-mono text-[#ccff00] font-bold">HIGH</span>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div
+                class="p-8 rounded-2xl glass-card border border-white/5 hover:border-[#00f0ff]/20 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-[#00f0ff]/5 blur-2xl rounded-full"></div>
+                <div class="space-y-4">
+                    <span class="text-3xl font-bold font-mono text-[#00f0ff]">02</span>
+                    <h3 class="text-xl font-bold text-white tracking-tight">Practice School II PPO Funnel</h3>
+                    <p class="text-sm text-white/60 leading-relaxed">
+                        Instead of generic 2-month summer stints, Year 4 at BITS features a mandatory 5.5-month
+                        structured Practice School. Students are embedded inside studios, corporate spaces, or research
+                        labs as full-fledged professionals. This prolonged trial is designed to convert high-performing
+                        students directly into full-time roles via PPOs.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                    <span class="text-xs font-mono uppercase tracking-wider text-white/40">Placement Pipeline</span>
+                    <span class="text-xs font-mono text-[#00f0ff] font-bold">STRUCTURED</span>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div
+                class="p-8 rounded-2xl glass-card border border-white/5 hover:border-red-500/20 transition-all flex flex-col justify-between space-y-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/5 blur-2xl rounded-full"></div>
+                <div class="space-y-4">
+                    <span class="text-3xl font-bold font-mono text-red-500">03</span>
+                    <h3 class="text-xl font-bold text-white tracking-tight">The Pioneer Tax Reality</h3>
+                    <p class="text-sm text-white/60 leading-relaxed">
+                        The founding cohorts must bear the "pioneer tax". You are building the brand reputation in
+                        real-time. There is no active design alumni network to pull you up, and initial portfolios must
+                        work twice as hard to showcase mature design thinking compared to established schools with
+                        decades of historical validation.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                    <span class="text-xs font-mono uppercase tracking-wider text-white/40">Portfolio Burden</span>
+                    <span class="text-xs font-mono text-red-400 font-bold">HIGH DEMAND</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytical Interactive Comparison Widget -->
+        <div class="p-8 md:p-12 rounded-3xl glass-card border border-white/10 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/[0.01] to-[#ccff00]/[0.02] pointer-events-none">
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3
+                        class="text-2xl md:text-3xl font-extrabold uppercase tracking-tight syne-font text-white leading-tight">
+                        De-Risking the Placement Path: How it Works
+                    </h3>
+                    <p class="text-sm text-white/70 leading-relaxed">
+                        In traditional colleges, placement is a "cold interview game" where hundreds of students fight
+                        over standard portfolio reviews. BITS changes this dynamic with a structured transition from
+                        campus sandbox to market practice.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-[#ccff00] mt-1 font-mono text-lg">■</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Centralized Placement Cell</h4>
+                                <p class="text-xs text-white/60 mt-1">Directly leveraging the tech and corporate
+                                    networks built over decades by BITS Pilani.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-[#00f0ff] mt-1 font-mono text-lg">■</span>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Industry Practice Integration</h4>
+                                <p class="text-xs text-white/60 mt-1">Continuous alignment of curriculum deliverables
+                                    with the realities of the industry.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Analytical Simulator: Portfolio Quality Target -->
+                <div class="p-6 rounded-2xl bg-black/40 border border-white/5 space-y-6">
+                    <h4 class="text-xs uppercase font-mono tracking-widest text-[#ccff00]">Portfolio Competitiveness
+                        Simulator</h4>
+                    <p class="text-xs text-white/50">Adjust the sliders to see how your portfolio characteristics match
+                        current industry expectations (2026-2027 market shift).</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-white/80">Systems Thinking (Strategy)</span>
+                                <span class="text-[#ccff00] font-mono" id="val-systems">75%</span>
+                            </div>
+                            <input type="range" id="slider-systems" min="10" max="100" value="75"
+                                oninput="updateSimulator()"
+                                class="w-full accent-[#ccff00] bg-white/10 h-1 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-white/80">Technical Craft & Tools</span>
+                                <span class="text-[#ccff00] font-mono" id="val-craft">80%</span>
+                            </div>
+                            <input type="range" id="slider-craft" min="10" max="100" value="80"
+                                oninput="updateSimulator()"
+                                class="w-full accent-[#ccff00] bg-white/10 h-1 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-white/80">Practice School Outcome</span>
+                                <span class="text-[#ccff00] font-mono" id="val-ps">60%</span>
+                            </div>
+                            <input type="range" id="slider-ps" min="10" max="100" value="60" oninput="updateSimulator()"
+                                class="w-full accent-[#ccff00] bg-white/10 h-1 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Simulator Result -->
+                    <div
+                        class="p-4 rounded-xl bg-white/[0.02] border border-white/5 flex flex-col items-center justify-center text-center">
+                        <span class="text-[11px] uppercase font-mono tracking-wider text-white/50">Market Readiness
+                            Level</span>
+                        <span
+                            class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] to-[#00f0ff] syne-font mt-1"
+                            id="sim-verdict">
+                            HIGH COMPETITIVENESS
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep-Dive Section: Practice Schools (PS) Architecture -->
+    <section id="practice-school-dive" class="px-6 md:px-12 py-20 bg-stone-900/50 border-y border-white/5 scroll-mt-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <span
+                    class="text-xs uppercase font-mono tracking-widest text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-1 rounded">DEEP
+                    DIVE: PRACTICE SCHOOLS</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                    How BITS Practice Schools Actually Work
+                </h2>
+                <p class="text-white/60 mt-4 max-w-3xl leading-relaxed">
+                    The Practice School (PS) system is the hallmark of BITS Pilani higher education. It is not an
+                    informal summer job, but a highly structured, credit-bearing academic residency running across two
+                    crucial phases.
+                </p>
+            </div>
+
+            <!-- Two Phases Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- PS Phase I -->
+                <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 relative">
+                    <span class="text-xs font-mono uppercase text-[#00f0ff] block mb-2">// INTRODUCTORY IMMERSION</span>
+                    <h3 class="text-xl font-bold text-white mb-4">Practice School I (PS-I)</h3>
+                    <p class="text-sm text-white/70 leading-relaxed mb-6">
+                        Conducted at the end of Year 2 during the summer break (lasting approximately 2 months). The
+                        focus here is on observation, acclimatization, mapping organizational workflows, and
+                        understanding real design briefs without the immediate high-stress pressure of performance
+                        delivery. It is completely structured and supervised by assigned faculty members.
+                    </p>
+                    <div class="border-t border-white/5 pt-4 text-xs font-mono text-white/40 uppercase">
+                        Duration: ~8 Weeks | Year: Sophomore Summer
+                    </div>
+                </div>
+
+                <!-- PS Phase II -->
+                <div class="p-8 rounded-2xl bg-white/[0.02] border border-white/5 relative">
+                    <span class="text-xs font-mono uppercase text-[#ccff00] block mb-2">// FULL DESIGN RESIDENCY</span>
+                    <h3 class="text-xl font-bold text-white mb-4">Practice School II (PS-II)</h3>
+                    <p class="text-sm text-white/70 leading-relaxed mb-6">
+                        An intensive, full-semester 5.5-month residency in Year 3 or Year 4. Students are deployed
+                        directly into design agencies, product giants, or startups as full-time junior designers. They
+                        are evaluated on tangible daily business impact, software proficiency, and design presentation
+                        skills. High performance during this period historically converts into direct Pre-Placement
+                        Offers (PPOs).
+                    </p>
+                    <div class="border-t border-white/5 pt-4 text-xs font-mono text-white/40 uppercase">
+                        Duration: 5.5 Months | Year: Junior / Senior Semester
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Pros and Cons of Practice School Ecosystem -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- PS Advantages -->
+                <div class="p-8 rounded-2xl bg-emerald-950/20 border border-emerald-500/20 space-y-6">
+                    <h3 class="text-lg font-bold text-emerald-400 uppercase tracking-wider font-mono flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-3"></span>
+                        PS System Advantages
+                    </h3>
+                    <ul class="space-y-4 text-sm text-white/75">
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">Centralized Placement Portal:</strong>
+                                <p class="text-xs text-white/60 mt-1">Eliminates cold-emailing or job-board hunting.
+                                    BITS handles company outreach and brings premium corporate entities directly to the
+                                    placement dashboard.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">True Pre-Placement Offers (PPO):</strong>
+                                <p class="text-xs text-white/60 mt-1">A 5.5-month structured trial allows design teams
+                                    to evaluate your actual cultural fit, work ethic, and systems thinking, vastly
+                                    increasing full-time transition conversions.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-400 mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">Strict Academic Rigor:</strong>
+                                <p class="text-xs text-white/60 mt-1">Both an industry mentor and BITS faculty evaluate
+                                    work daily. This continuous grading ensures your internship produces verifiable
+                                    design outcomes, rather than routine administrative busywork.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- PS Disadvantages -->
+                <div class="p-8 rounded-2xl bg-amber-950/10 border border-amber-500/20 space-y-6">
+                    <h3 class="text-lg font-bold text-amber-500 uppercase tracking-wider font-mono flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-3"></span>
+                        PS System Disadvantages & Risks
+                    </h3>
+                    <ul class="space-y-4 text-sm text-white/75">
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">The CGPA Allocation Trap:</strong>
+                                <p class="text-xs text-white/60 mt-1">Allocation of company stations is strictly
+                                    meritocratic based on BITS CGPA. If a creative student struggles in heavy academic
+                                    theory classes, they might get allotted a low-tier design station or an undesirable
+                                    location.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">Rigid Timelines & Lock-in:</strong>
+                                <p class="text-xs text-white/60 mt-1">Because the PS program is a credit-bearing BITS
+                                    course, you cannot pause, defer, or easily shift companies if your project turns out
+                                    to be uninspiring or misaligned with your design pathway.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">Pioneer Corporate Friction:</strong>
+                                <p class="text-xs text-white/60 mt-1">Tech companies know exactly how to leverage
+                                    software engineering interns from BITS. However, they may initially lack mature
+                                    internal structures to mentor and manage *design* interns, leading to administrative
+                                    confusion in early cohorts.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Interactive Comparisons, Pros & Cons, and College Matrix -->
+    <section id="interactive-comparisons" class="px-6 md:px-12 py-24 max-w-7xl mx-auto scroll-mt-20">
+        <div class="mb-12">
+            <span
+                class="text-xs uppercase font-mono tracking-widest text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-1 rounded">DECISION
+                MATRIX</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                Comparative Analytics
+            </h2>
+            <p class="text-white/60 mt-4 max-w-2xl leading-relaxed">
+                Choose a tab to compare BITSDES against standard national competitors or analyze the direct trade-offs.
+            </p>
+        </div>
+
+        <!-- Custom Navigation Tabs -->
+        <div class="flex flex-wrap border-b border-white/10 gap-2 mb-8">
+            <button onclick="activateTab('advantages-disadvantages')" id="btn-tab-advantages-disadvantages"
+                class="px-6 py-3 font-semibold text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00] border-b-2 border-[#ccff00] text-white">
+                Advantages & Disadvantages
+            </button>
+            <button onclick="activateTab('college-matrix')" id="btn-tab-college-matrix"
+                class="px-6 py-3 font-semibold text-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00] border-b-2 border-transparent text-white/50 hover:text-white">
+                The College Matrix
+            </button>
+        </div>
+
+        <!-- Tab 1: Advantages & Disadvantages -->
+        <div id="tab-advantages-disadvantages" class="tab-content block space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Advantages -->
+                <div class="p-8 rounded-2xl bg-white/[0.01] border border-white/5 space-y-6">
+                    <h3
+                        class="text-lg font-bold text-white uppercase tracking-wider font-mono border-b border-white/10 pb-4 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#ccff00] mr-3"></span>
+                        Strategic Advantages
+                    </h3>
+
+                    <ul class="space-y-4 text-sm text-white/70">
+                        <li class="flex items-start">
+                            <span class="text-[#ccff00] mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">Structured Practice School Integration:</strong>
+                                <p class="text-xs text-white/60 mt-1">Guarantees a transition from theory to paid,
+                                    evaluated industry projects.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#ccff00] mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">Advanced Transdisciplinary Framework:</strong>
+                                <p class="text-xs text-white/60 mt-1">Blends core human-computer interaction, cognitive
+                                    sciences, and visual craft.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#ccff00] mr-3 font-bold">✔</span>
+                            <div>
+                                <strong class="text-white">BITS Centralized Alumni Access:</strong>
+                                <p class="text-xs text-white/60 mt-1">Unlocks immediate corporate connections in tech
+                                    sectors globally.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Disadvantages -->
+                <div class="p-8 rounded-2xl bg-white/[0.01] border border-white/5 space-y-6">
+                    <h3
+                        class="text-lg font-bold text-white uppercase tracking-wider font-mono border-b border-white/10 pb-4 flex items-center">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-3"></span>
+                        Known Risks & Disadvantages
+                    </h3>
+
+                    <ul class="space-y-4 text-sm text-white/70">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">No Historical Placement Records:</strong>
+                                <p class="text-xs text-white/60 mt-1">You are betting on brand assumptions without
+                                    historical placement records.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">Young Design Ecosystem:</strong>
+                                <p class="text-xs text-white/60 mt-1">There is no established design-specific alumni
+                                    base relative to historical design institutes.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-3 font-bold">✘</span>
+                            <div>
+                                <strong class="text-white">Brand Transition Burden:</strong>
+                                <p class="text-xs text-white/60 mt-1">The brand is historically famous for engineering.
+                                    It will take time to establish itself as a first-tier creative powerhouse.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: College Matrix -->
+        <div id="tab-college-matrix" class="tab-content hidden space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Visual Radar Presentation -->
+                <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 flex flex-col justify-center">
+                    <div class="chart-box-container">
+                        <canvas id="matrixRadarCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comparative Insights Panel -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-white tracking-tight">Relative Strategic Standings</h3>
+                    <p class="text-sm text-white/60 leading-relaxed">
+                        Analyzing BITSDES against standard national competitors (NID Ahmedabad, IDC IIT Bombay, Srishti
+                        Manipal, and UID) across essential dimensions.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h4 class="font-bold text-xs text-[#ccff00] uppercase font-mono">1. Tech & Systems Edge</h4>
+                            <p class="text-xs text-white/70 mt-1">BITSDES ranks exceptionally high here due to its
+                                modern curriculum framework built around digital and transdisciplinary futures.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h4 class="font-bold text-xs text-[#00f0ff] uppercase font-mono">2. Alumni Networks</h4>
+                            <p class="text-xs text-white/70 mt-1">While BITS has an immense corporate network,
+                                design-specific placement pipelines at traditional choices like NID are still much
+                                stronger.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Curriculum Explorer Roadmap -->
+    <section id="curriculum-roadmap" class="px-6 md:px-12 py-24 bg-white/[0.01] border-y border-white/5 scroll-mt-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <span
+                    class="text-xs uppercase font-mono tracking-widest text-[#ccff00] bg-[#ccff00]/10 px-3 py-1 rounded">HANDBOOK
+                    REVELATIONS</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                    The 4-Year B.Des (Honours) Pathway
+                </h2>
+                <p class="text-white/60 mt-4 max-w-2xl mx-auto leading-relaxed">
+                    A deep, chronological journey derived from the <strong>Programme Handbook 2026-27</strong>. Press
+                    the milestones below to inspect each phase.
+                </p>
+            </div>
+
+            <!-- Custom Horizontal Interactive Progress Track -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Year 1 -->
+                <button onclick="revealCurriculumYear(1)" id="year-btn-1"
+                    class="p-6 rounded-2xl glass-card border border-[#ccff00]/30 text-left transition-all hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="text-xs font-mono uppercase tracking-widest text-[#ccff00]" id="year-label-1">● YEAR
+                        01</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Foundations & Visual Tools</h3>
+                    <p class="text-xs text-white/50 mt-1">Sensing systems, basic prototyping, transdisciplinary basics.
+                    </p>
+                </button>
+
+                <!-- Year 2 -->
+                <button onclick="revealCurriculumYear(2)" id="year-btn-2"
+                    class="p-6 rounded-2xl glass-card border border-white/5 text-left transition-all hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="text-xs font-mono uppercase tracking-widest text-white/40" id="year-label-2">○ YEAR
+                        02</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Specialized Immersions</h3>
+                    <p class="text-xs text-white/50 mt-1">Intersections of design and code, physical systems, design
+                        semantics.</p>
+                </button>
+
+                <!-- Year 3 -->
+                <button onclick="revealCurriculumYear(3)" id="year-btn-3"
+                    class="p-6 rounded-2xl glass-card border border-white/5 text-left transition-all hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="text-xs font-mono uppercase tracking-widest text-white/40" id="year-label-3">○ YEAR
+                        03</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Industrial Practice</h3>
+                    <p class="text-xs text-white/50 mt-1">Practice School deployment, complex research pipelines.</p>
+                </button>
+
+                <!-- Year 4 -->
+                <button onclick="revealCurriculumYear(4)" id="year-btn-4"
+                    class="p-6 rounded-2xl glass-card border border-white/5 text-left transition-all hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="text-xs font-mono uppercase tracking-widest text-white/40" id="year-label-4">○ YEAR
+                        04</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Honours Capstone</h3>
+                    <p class="text-xs text-white/50 mt-1">Research thesis, system deployment, defense.</p>
+                </button>
+            </div>
+
+            <!-- Focus Year Details Panel -->
+            <div class="mt-8 p-8 rounded-3xl glass-card border border-white/10" id="curriculum-details-panel">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span
+                                class="text-xs font-mono uppercase tracking-widest bg-[#ccff00]/10 text-[#ccff00] px-3 py-1 rounded">Focus
+                                Phase</span>
+                            <span class="text-white/40 text-xs font-mono">Curriculum Module</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white syne-font" id="details-title">Foundations & Visual
+                            Tools</h4>
+                        <p class="text-sm text-white/70 leading-relaxed" id="details-desc">
+                            The primary phase centers on breaking down pre-existing biases, training hand-eye
+                            coordination, understanding foundational spatial structures, visual semantics, and basics of
+                            cognitive design models.
+                        </p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-black/40 border border-white/5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase font-mono tracking-wider text-white/40 block">Key Target
+                                Skill</span>
+                            <span class="text-lg font-bold text-[#ccff00] mt-1 block" id="details-skill">Visual Syntax
+                                Mastery</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5">
+                            <span
+                                class="text-[11px] uppercase font-mono tracking-wider text-white/40 block">Professional
+                                Outcome</span>
+                            <span class="text-xs text-white/70 mt-1 block" id="details-outcome">Foundational portfolio
+                                generation.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: BITS Design School Interactive Tuition & Expense Calculator -->
+    <section id="expense-calc" class="px-6 md:px-12 py-24 max-w-7xl mx-auto scroll-mt-20">
+        <div class="mb-16">
+            <span
+                class="text-xs uppercase font-mono tracking-widest text-[#ccff00] bg-[#ccff00]/10 px-3 py-1 rounded">PARENT
+                & STUDENT PLANNING</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                Tuition & Expense Calculator
+            </h2>
+            <p class="text-white/60 mt-4 max-w-3xl leading-relaxed">
+                Plan your actual financial commitment over the 4-year cycle. Configure scholarship tiers, residential
+                setup configurations, and see projected inflation compoundings derived from the official <strong>AY
+                    2026-27 schedule of fees</strong>.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Side: Interactive Controls -->
+            <div class="lg:col-span-5 p-8 rounded-2xl bg-white/[0.01] border border-white/5 space-y-6">
+                <h3
+                    class="text-xl font-bold text-white tracking-tight border-b border-white/5 pb-4 uppercase font-mono">
+                    Simulator Controls</h3>
+
+                <!-- Controls: Scholarship Selection -->
+                <div class="space-y-2">
+                    <label for="calc-scholarship"
+                        class="block text-xs uppercase font-mono tracking-wider text-white/60">Scholarship
+                        Selection</label>
+                    <select id="calc-scholarship" onchange="calculateExpenses()"
+                        class="w-full bg-[#111] text-white border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#ccff00]">
+                        <option value="0">Usual Tiers (No Scholarship)</option>
+                        <option value="25">25% Tuition Fee Waiver (Merit / Means)</option>
+                    </select>
+                </div>
+
+                <!-- Controls: Include Compound Inflation -->
+                <div class="space-y-4">
+                    <span class="block text-xs uppercase font-mono tracking-wider text-white/60">Handbook
+                        Projections</span>
+                    <div class="flex items-center space-x-3 bg-black/40 p-4 rounded-xl border border-white/5">
+                        <input type="checkbox" id="calc-inflation" checked onchange="calculateExpenses()"
+                            class="w-4 h-4 accent-[#ccff00] rounded cursor-pointer">
+                        <label for="calc-inflation" class="text-xs text-white/80 cursor-pointer">
+                            Project 8% annual fee increase (mentioned in handbook)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- One-time breakdown notes -->
+                <div class="bg-white/[0.02] border border-white/5 p-4 rounded-xl space-y-2 text-xs text-white/50">
+                    <p class="font-bold uppercase tracking-widest text-[#00f0ff] mb-1">Fee Rules Configured:</p>
+                    <p>• Year 1 Tuition Base: ₹7,70,000</p>
+                    <p>• Year 1 Residential / Hostel: ₹2,27,000</p>
+                    <p>• Admission Fee (One-time): ₹40,000</p>
+                    <p>• Security Deposit (Refundable): ₹20,000</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Outputs & Projections -->
+            <div
+                class="lg:col-span-7 p-8 rounded-3xl glass-card border border-[#ccff00]/10 space-y-8 relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-[#ccff00]/5 blur-3xl rounded-full"></div>
+
+                <div>
+                    <span class="text-xs uppercase font-mono tracking-widest text-[#ccff00] block">// EXECUTIVE
+                        SUMMARY</span>
+                    <h3 class="text-2xl font-bold text-white mt-1 uppercase syne-font">Estimated Expense Projections
+                    </h3>
+                </div>
+
+                <!-- Grand Summary display cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-6 rounded-xl bg-black/40 border border-white/5 text-center">
+                        <span class="text-[10px] uppercase font-mono tracking-wider text-white/40 block">Cumulative
+                            Tuition Fee</span>
+                        <span class="text-2xl md:text-3xl font-bold text-white mt-1 block font-mono"
+                            id="summary-tuition">₹30,80,000</span>
+                    </div>
+                    <div class="p-6 rounded-xl bg-black/40 border border-white/5 text-center">
+                        <span class="text-[10px] uppercase font-mono tracking-wider text-white/40 block">Cumulative
+                            Hostel / Food</span>
+                        <span class="text-2xl md:text-3xl font-bold text-[#00f0ff] mt-1 block font-mono"
+                            id="summary-hostel">₹9,08,000</span>
+                    </div>
+                </div>
+
+                <div
+                    class="p-6 rounded-2xl bg-[#ccff00]/5 border border-[#ccff00]/20 flex flex-col items-center justify-center text-center">
+                    <span class="text-xs uppercase font-mono tracking-wider text-white/50">Grand Cumulative 4-Year
+                        Cost</span>
+                    <span class="text-3xl md:text-5xl font-black text-[#ccff00] mt-1 font-mono tracking-tight"
+                        id="summary-total">₹40,48,000</span>
+                </div>
+
+                <!-- Year-by-Year breakdown details -->
+                <div class="space-y-3">
+                    <span class="text-xs uppercase font-mono tracking-widest text-white/40 block">Yearly Trajectory
+                        Breakdown</span>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-white/70 border-collapse">
+                            <thead>
+                                <tr
+                                    class="border-b border-white/10 text-white font-mono uppercase text-[10px] tracking-wider">
+                                    <th class="py-2">Year</th>
+                                    <th class="py-2">Tuition</th>
+                                    <th class="py-2">Hostel</th>
+                                    <th class="py-2">One-time / Dep</th>
+                                    <th class="py-2 text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5 font-mono" id="yearly-table-body">
+                                <!-- Dynamic entries generated via script -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Curated Parent & Student Q&A -->
+    <section id="curated-qa" class="px-6 md:px-12 py-24 max-w-5xl mx-auto scroll-mt-20">
+        <div class="mb-16 text-center">
+            <span
+                class="text-xs uppercase font-mono tracking-widest text-[#00f0ff] bg-[#00f0ff]/10 px-3 py-1 rounded">CRITICAL
+                CONCERNS DEBUNKED</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight uppercase syne-font">
+                Parents & Students FAQ
+            </h2>
+            <p class="text-white/60 mt-4 max-w-2xl mx-auto leading-relaxed">
+                Objective answers analyzing financial considerations, long-term industry projections, and real risks.
+            </p>
+        </div>
+
+        <!-- Custom Accordion Block -->
+        <div class="space-y-4">
+            <!-- Q1 -->
+            <div class="rounded-2xl glass-card border border-white/5 overflow-hidden">
+                <button onclick="toggleAccordion('qa-1')"
+                    class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="font-bold text-white pr-4">Parent Q: "What if my child does not secure a PPO during the
+                        Practice School?"</span>
+                    <span class="text-xl font-bold text-[#ccff00] transition-transform duration-300"
+                        id="icon-qa-1">+</span>
+                </button>
+                <div id="qa-1" class="accordion-panel">
+                    <div class="px-6 pb-6 text-sm text-white/70 leading-relaxed border-t border-white/5 pt-4">
+                        <strong>The reality:</strong> While securing a Pre-Placement Offer (PPO) is the ideal outcome,
+                        the experience itself is an invaluable asset. If a PPO isn't achieved, the student still exits
+                        the 5.5-month internship with verified corporate outcomes on their resume. This sets their
+                        portfolio apart during subsequent general placement cycles coordinated by the BITS central cell.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="rounded-2xl glass-card border border-white/5 overflow-hidden">
+                <button onclick="toggleAccordion('qa-2')"
+                    class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="font-bold text-white pr-4">Student Q: "How does the 'B.Des Honours' degree affect
+                        global master's studies?"</span>
+                    <span class="text-xl font-bold text-[#ccff00] transition-transform duration-300"
+                        id="icon-qa-2">+</span>
+                </button>
+                <div id="qa-2" class="accordion-panel">
+                    <div class="px-6 pb-6 text-sm text-white/70 leading-relaxed border-t border-white/5 pt-4">
+                        <strong>The difference:</strong> Many premier master's programs in the UK, Europe, and Canada
+                        strictly require a 4-year undergraduate degree with an "Honours" thesis or substantial Capstone
+                        equivalent. The B.Des (Honours) at BITSDES satisfies this baseline requirement, making
+                        international transitions smoother without needing credit translation or bridge programs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="rounded-2xl glass-card border border-white/5 overflow-hidden">
+                <button onclick="toggleAccordion('qa-3')"
+                    class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ccff00]">
+                    <span class="font-bold text-white pr-4">Parent Q: "Are the Kalyan-Mumbai campus amenities fully
+                        optimized for students?"</span>
+                    <span class="text-xl font-bold text-[#ccff00] transition-transform duration-300"
+                        id="icon-qa-3">+</span>
+                </button>
+                <div id="qa-3" class="accordion-panel">
+                    <div class="px-6 pb-6 text-sm text-white/70 leading-relaxed border-t border-white/5 pt-4">
+                        <strong>Campus reality:</strong> The Kalyan-Murbad campus is newly constructed and highly
+                        modern, built to cater to design-thinking spaces. To get a real feeling of the spacing, digital
+                        labs, and accommodation configurations, we strongly recommend reviewing the campus tour directly
+                        using our link widget in the hero section.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/5 py-12 px-6 text-center text-xs text-white/40 space-y-4">
+        <p class="syne-font text-white/60 font-bold uppercase tracking-widest text-sm">BITS DES REVIEW</p>
+        <p class="max-w-md mx-auto leading-relaxed">
+            Independent, designer-led strategic audit. All assertions are formulated by combining program insights with
+            contemporary market paradigms.
+        </p>
+        <p>© 2026 BITS DES Review Platform. Optimized for premium presentation and accessibility.</p>
+    </footer>
+
+    <!-- Interactive JavaScript Engine -->
+    <script>
+        // --- Preloader System ---
+        window.addEventListener('load', () => {
+            const progressBar = document.getElementById('preloader-progress-bar');
+            const percentText = document.getElementById('preloader-percentage');
+            const preloader = document.getElementById('preloader');
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+
+                    // Buttery fade out transition (1.5 seconds stay)
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        preloader.style.visibility = 'hidden';
+                    }, 1500);
+                }
+                progressBar.style.width = `${progress}%`;
+                percentText.textContent = `${progress}%`;
+            }, 80);
+        });
+
+        // --- Custom Cursor Interaction Logic ---
+        const cursor = document.getElementById('custom-cursor');
+        const cursorRing = document.getElementById('custom-cursor-ring');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // Hardware accelerated translations with transform3d to prevent layout thrashing
+            cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            cursorRing.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        // Interactive hover enlargements on key CTAs
+        const targetHoverables = document.querySelectorAll('button, a, input, select');
+        targetHoverables.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.backgroundColor = '#00f0ff';
+                cursorRing.style.width = '48px';
+                cursorRing.style.height = '48px';
+                cursorRing.style.borderColor = 'rgba(0, 240, 255, 0.6)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.backgroundColor = '#ccff00';
+                cursorRing.style.width = '32px';
+                cursorRing.style.height = '32px';
+                cursorRing.style.borderColor = 'rgba(204, 255, 0, 0.4)';
+            });
+        });
+
+        // --- Scroll Progress Bar ---
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('scroll-progress').style.width = `${progress}%`;
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+        let mobileMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileMenuOverlay.addEventListener('click', (e) => {
+            if (e.target === mobileMenuOverlay) toggleMobileMenu();
+        });
+
+        function toggleMobileMenu() {
+            mobileMenuOpen = !mobileMenuOpen;
+            const spans = mobileMenuBtn.querySelectorAll('span');
+
+            if (mobileMenuOpen) {
+                // Button lines conversion to 'X'
+                spans[0].style.transform = 'rotate(45deg) translate(2px, 0px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(2px, -1px)';
+
+                mobileMenuOverlay.classList.remove('pointer-events-none');
+                mobileMenuOverlay.classList.add('opacity-100');
+                mobileMenuDrawer.classList.remove('translate-x-full');
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+
+                mobileMenuOverlay.classList.add('pointer-events-none');
+                mobileMenuOverlay.classList.remove('opacity-100');
+                mobileMenuDrawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Close mobile drawer on selecting links
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenuOpen) toggleMobileMenu();
+            });
+        });
+
+        // --- Floating Links Hub Collapsible Toggle ---
+        let hubOpen = false;
+        function toggleFloatingHub() {
+            hubOpen = !hubOpen;
+            const hub = document.getElementById('floating-link-hub');
+            const indicator = document.getElementById('shortcut-indicator');
+
+            if (hubOpen) {
+                hub.classList.remove('hidden');
+                indicator.textContent = 'CLOSE';
+                indicator.classList.add('bg-[#ccff00]/20', 'text-[#ccff00]');
+            } else {
+                hub.classList.add('hidden');
+                indicator.textContent = 'OPEN';
+                indicator.classList.remove('bg-[#ccff00]/20', 'text-[#ccff00]');
+            }
+        }
+
+        // --- Verified Research Sources Modal Toggle ---
+        let resourcesModalOpen = false;
+        function toggleResourcesModal() {
+            resourcesModalOpen = !resourcesModalOpen;
+            const modal = document.getElementById('resources-modal');
+            if (resourcesModalOpen) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                modal.classList.add('opacity-100');
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                modal.classList.remove('opacity-100');
+            }
+        }
+
+        // --- Interactive Tabs Switcher ---
+        let matrixChart = null; // Global reference for clean re-renders
+
+        function activateTab(tabId) {
+            // Manage UI contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+
+            // Manage button active states
+            const buttons = [
+                { id: 'btn-tab-advantages-disadvantages', active: tabId === 'advantages-disadvantages' },
+                { id: 'btn-tab-college-matrix', active: tabId === 'college-matrix' }
+            ];
+
+            buttons.forEach(btn => {
+                const element = document.getElementById(btn.id);
+                if (!element) return;
+                if (btn.active) {
+                    element.classList.remove('border-transparent', 'text-white/50');
+                    element.classList.add('border-b-2', 'border-[#ccff00]', 'text-white');
+                } else {
+                    element.classList.remove('border-b-2', 'border-[#ccff00]', 'text-white');
+                    element.classList.add('border-transparent', 'text-white/50');
+                }
+            });
+
+            // Lazy initialization of Radar matrix when tab is clicked to avoid height/width collapsing issues
+            if (tabId === 'college-matrix') {
+                setTimeout(initializeRadarMatrix, 100);
+            }
+        }
+
+        function initializeRadarMatrix() {
+            if (matrixChart) {
+                matrixChart.destroy(); // Clear existing instance
+            }
+
+            const canvas = document.getElementById('matrixRadarCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            matrixChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Alumni Network', 'Tech/Future Curriculum', 'Legacy Trust', 'Location Advantage', 'Industry Immersion', 'Financial ROI', 'Portfolio Depth'],
+                    datasets: [
+                        {
+                            label: 'BITSDES',
+                            data: [3, 9, 8, 7, 9, 5, 8],
+                            backgroundColor: 'rgba(204, 255, 0, 0.15)',
+                            borderColor: 'rgba(204, 255, 0, 0.8)',
+                            pointBackgroundColor: 'rgba(204, 255, 0, 1)',
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Legacy Colleges (e.g., NID)',
+                            data: [9, 6, 10, 8, 6, 9, 8],
+                            backgroundColor: 'rgba(0, 240, 255, 0.1)',
+                            borderColor: 'rgba(0, 240, 255, 0.8)',
+                            pointBackgroundColor: 'rgba(0, 240, 255, 1)',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                color: 'rgba(255, 255, 255, 0.7)',
+                                font: { family: 'Inter', size: 10 }
+                            },
+                            ticks: { display: false, stepSize: 2 }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.8)',
+                                font: { family: 'Inter', size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Live Simulator Logic ---
+        function updateSimulator() {
+            const systems = parseInt(document.getElementById('slider-systems').value);
+            const craft = parseInt(document.getElementById('slider-craft').value);
+            const ps = parseInt(document.getElementById('slider-ps').value);
+
+            // Update value indicators on screen
+            document.getElementById('val-systems').textContent = `${systems}%`;
+            document.getElementById('val-craft').textContent = `${craft}%`;
+            document.getElementById('val-ps').textContent = `${ps}%`;
+
+            // Compute overall score
+            const rawScore = (systems * 0.4) + (craft * 0.3) + (ps * 0.3);
+            const verdictNode = document.getElementById('sim-verdict');
+
+            if (rawScore > 80) {
+                verdictNode.textContent = "ELITE - TOP-TIER CONVERSIONS";
+                verdictNode.className = "text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] to-[#00f0ff] syne-font mt-1";
+            } else if (rawScore > 60) {
+                verdictNode.textContent = "STRONG COMPETITIVENESS";
+                verdictNode.className = "text-2xl font-black text-[#00f0ff] syne-font mt-1";
+            } else {
+                verdictNode.textContent = "MEDIUM RISK OF CONVERSION";
+                verdictNode.className = "text-2xl font-black text-red-400 syne-font mt-1";
+            }
+        }
+
+        // --- Curriculum Timeline Navigator ---
+        const yearData = {
+            1: {
+                title: "Foundations & Visual Tools",
+                desc: "Focus on breaking down cognitive biases, training visual mechanics, layout grids, basic spatial arrangements, core visual grammar, and exploring basic programming semantics to prepare for a technology-integrated pathway.",
+                skill: "Visual Grammar Mastery",
+                outcome: "Basic portfolio generation and aesthetic foundation."
+            },
+            2: {
+                title: "Specialized Immersions",
+                desc: "In-depth specialization modules where design begins meeting live system architecture. Immersions span software interfaces, advanced visual typography, design paradigms, and responsive UI structures.",
+                skill: "Systems Mapping",
+                outcome: "Interactive high-fidelity prototypes and digital case studies."
+            },
+            3: {
+                title: "Industrial Practice (Practice School)",
+                desc: "Transition to actual corporate workspaces for a continuous 5.5-month evaluation. Working inside active design teams under mentorship to experience industry demands directly.",
+                skill: "Industrial Delivery & PPO Conversion",
+                outcome: "A real-world commercial product or system case study."
+            },
+            4: {
+                title: "Honours Capstone & Defense",
+                desc: "The pinnacle year for deep intellectual creation. Researching, planning, executing, and defending a highly refined systems design thesis or commercial-grade solution evaluated by an external panel.",
+                skill: "Strategic Future Definition",
+                outcome: "An industry-ready masterclass portfolio project."
+            }
+        };
+
+        function revealCurriculumYear(year) {
+            // Update active states of milestone buttons
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`year-btn-${i}`);
+                const label = document.getElementById(`year-label-${i}`);
+                if (i === year) {
+                    btn.classList.add('border-[#ccff00]/30');
+                    btn.classList.remove('border-white/5');
+                    label.textContent = `● YEAR 0${i}`;
+                    label.classList.add('text-[#ccff00]');
+                    label.classList.remove('text-white/40');
+                } else {
+                    btn.classList.remove('border-[#ccff00]/30');
+                    btn.classList.add('border-white/5');
+                    label.textContent = `○ YEAR 0${i}`;
+                    label.classList.remove('text-[#ccff00]');
+                    label.classList.add('text-white/40');
+                }
+            }
+
+            // Populate the focus panel data smoothly
+            const panel = document.getElementById('curriculum-details-panel');
+            panel.style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('details-title').textContent = yearData[year].title;
+                document.getElementById('details-desc').textContent = yearData[year].desc;
+                document.getElementById('details-skill').textContent = yearData[year].skill;
+                document.getElementById('details-outcome').textContent = yearData[year].outcome;
+                panel.style.opacity = '1';
+            }, 150);
+        }
+
+        // --- Dynamic Tuition & Expense Calculator Math ---
+        function calculateExpenses() {
+            const scholarshipSelection = parseInt(document.getElementById('calc-scholarship').value);
+            const inflationChecked = document.getElementById('calc-inflation').checked;
+
+            // Baseline variables (as of AY 2026-27 design guidelines)
+            let year1Tuition = 770000;
+            let year1Hostel = 227000;
+            const admissionOneTime = 40000;
+            const refundableDeposit = 20000;
+
+            let totalTuitionSum = 0;
+            let totalHostelSum = 0;
+
+            const tableBody = document.getElementById('yearly-table-body');
+            tableBody.innerHTML = ''; // clear table entries
+
+            for (let yr = 1; yr <= 4; yr++) {
+                // Compound calculations (8% annual inflation step factor)
+                const inflationPower = yr - 1;
+                const multiplier = inflationChecked ? Math.pow(1.08, inflationPower) : 1;
+
+                let yrTuitionRaw = year1Tuition * multiplier;
+                let yrHostelRaw = year1Hostel * multiplier;
+
+                // Apply scholarship deduction purely to the Tuition component
+                if (scholarshipSelection === 25) {
+                    yrTuitionRaw = yrTuitionRaw * 0.75; // 25% waiver
+                }
+
+                const yrOneTimeFees = (yr === 1) ? (admissionOneTime + refundableDeposit) : 0;
+                const yrTotal = yrTuitionRaw + yrHostelRaw + yrOneTimeFees;
+
+                totalTuitionSum += yrTuitionRaw;
+                totalHostelSum += yrHostelRaw;
+
+                // Append detailed row structure to grid
+                const row = document.createElement('tr');
+                row.className = 'border-b border-white/5 hover:bg-white/[0.02] transition-all';
+                row.innerHTML = `
+                    <td class="py-3 text-white font-bold">Year 0${yr}</td>
+                    <td class="py-3">₹${Math.round(yrTuitionRaw).toLocaleString('en-IN')}</td>
+                    <td class="py-3">₹${Math.round(yrHostelRaw).toLocaleString('en-IN')}</td>
+                    <td class="py-3">${yrOneTimeFees > 0 ? '₹' + yrOneTimeFees.toLocaleString('en-IN') : '—'}</td>
+                    <td class="py-3 text-right font-bold text-white">₹${Math.round(yrTotal).toLocaleString('en-IN')}</td>
+                `;
+                tableBody.appendChild(row);
+            }
+
+            const grandTotal = totalTuitionSum + totalHostelSum + admissionOneTime + refundableDeposit;
+
+            // Inject totals back into the display viewport DOM nodes
+            document.getElementById('summary-tuition').textContent = '₹' + Math.round(totalTuitionSum).toLocaleString('en-IN');
+            document.getElementById('summary-hostel').textContent = '₹' + Math.round(totalHostelSum).toLocaleString('en-IN');
+            document.getElementById('summary-total').textContent = '₹' + Math.round(grandTotal).toLocaleString('en-IN');
+        }
+
+        // --- Custom Accordion FAQ System ---
+        function toggleAccordion(id) {
+            const panel = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            const isActive = panel.classList.contains('active');
+
+            // Close other panels
+            document.querySelectorAll('.accordion-panel').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('[id^="icon-qa-"]').forEach(item => {
+                item.textContent = '+';
+                item.style.transform = 'rotate(0deg)';
+            });
+
+            if (!isActive) {
+                panel.classList.add('active');
+                icon.textContent = '-';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Initialize state calculations on initial page paint
+        window.onload = function () {
+            calculateExpenses();
+        };
+    </script>
+</body>
+
+</html>
